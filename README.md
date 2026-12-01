@@ -2,31 +2,27 @@
 
 ## Project Overview
 
-This project focuses on developing an Indian Sign Language (ISL) alphabet recognition system using Deep Learning and Computer Vision. The system identifies hand gestures from input images and predicts the corresponding alphabet with a confidence score.
+Indian Sign Language (ISL) Recognition is a deep learning project designed to recognize Indian Sign Language alphabet gestures from images. The project uses Convolutional Neural Networks (CNN) and MobileNetV2 transfer learning to classify hand gestures into their corresponding alphabet labels.
 
-The project uses Transfer Learning with MobileNetV2 to classify different Indian Sign Language alphabet gestures.
+The primary objective is to develop an image classification model that can identify ISL alphabet signs and display the predicted alphabet along with its confidence score.
 
 ## Project Objectives
 
-- Develop an image classification model for Indian Sign Language alphabet recognition.
+- Recognize Indian Sign Language alphabet gestures from images.
 - Perform image preprocessing and data augmentation.
-- Implement a deep learning model using Transfer Learning.
+- Build an image classification model using MobileNetV2 transfer learning.
 - Evaluate model performance using classification metrics.
-- Predict alphabet gestures from new input images.
+- Predict alphabet signs from new input images.
 
-## Dataset Description
+## Dataset
 
-The project uses the Indian Sign Language Alphabet Image Dataset provided for the DataMites PRAICP-1000 project.
-
-**Dataset Details:**
-- Dataset Type: Image Classification
-- Input: Hand gesture images
-- Classes: Alphabet gesture categories available in the dataset
-- Image Formats: JPG, JPEG, and PNG
+The project uses the Indian Sign Language dataset provided for the DataMites AI Capstone Project (PRAICP-1000).
 
 **Dataset Download:** [Indian Sign Language Dataset](https://d3ilbtxij3aepc.cloudfront.net/projects/AI-Capstone-Projects/PRAICP-1000-IndiSignLang.zip)
 
-**Note:** The dataset is not included in this repository. Download and extract it separately before running the notebook.
+The dataset contains images of hand gestures representing different Indian Sign Language alphabet classes.
+
+The dataset is not included in this repository because of its size. Download it from the source link and extract it into the project directory before running the notebook.
 
 ## Technologies Used
 
@@ -38,67 +34,90 @@ The project uses the Indian Sign Language Alphabet Image Dataset provided for th
 - Matplotlib
 - Scikit-learn
 - Jupyter Notebook
+- MobileNetV2
 
 ## Model Architecture
 
-**MobileNetV2** is used as the primary deep learning model through Transfer Learning. Its pretrained ImageNet weights help extract important image features while maintaining computational efficiency.
+**MobileNetV2 with Transfer Learning**
 
-The model is trained to classify Indian Sign Language alphabet gestures into their corresponding categories.
+MobileNetV2 is used as the primary model because it is a lightweight and efficient convolutional neural network architecture.
+
+The pretrained ImageNet weights are used as the feature extractor, with additional classification layers to recognize Indian Sign Language alphabet gestures.
 
 ## Project Workflow
 
-1. Dataset collection and exploration
-2. Image preprocessing and resizing
-3. Exploratory Data Analysis
-4. Training, validation, and testing split
-5. Data augmentation
-6. MobileNetV2 model development
-7. Model training and validation
-8. Model evaluation
-9. Prediction using new images
+1. **Data Collection:** Download and load the Indian Sign Language dataset.
+2. **Data Exploration:** Explore the image classes and dataset distribution.
+3. **Image Preprocessing:** Resize images to 224 × 224 pixels and apply MobileNetV2 preprocessing.
+4. **Data Splitting:** Divide the dataset into training, validation, and testing sets.
+5. **Data Augmentation:** Apply suitable transformations such as rotation, zoom, and translation to improve model generalization.
+6. **Model Building:** Develop the classification model using MobileNetV2 transfer learning.
+7. **Model Training:** Train the model using the training dataset and monitor validation performance.
+8. **Model Evaluation:** Evaluate performance using accuracy, precision, recall, F1-score, and a confusion matrix.
+9. **Prediction:** Predict the alphabet from a new sign language image and display the confidence score.
 
 ## Model Evaluation
 
-The model performance is evaluated using the following metrics:
+The trained model is evaluated using the following metrics:
 
-- Accuracy
-- Precision
-- Recall
-- F1-score
-- Confusion Matrix
+- **Accuracy:** Measures the overall percentage of correctly classified images.
+- **Precision:** Measures how many predicted class labels are correct.
+- **Recall:** Measures how many actual class samples are correctly identified.
+- **F1-Score:** Represents the balance between precision and recall.
+- **Confusion Matrix:** Shows the classification performance across different alphabet classes.
+
+The detailed classification results are saved in the `outputs/classification_report.csv` file.
 
 ## Project Structure
 
 ```text
 Indian-Sign-Language-Recognition/
 │
-├── README.md
 ├── ISL_Recognition.ipynb
+├── README.md
 ├── requirements.txt
-├── .gitignore
 │
-└── models/
-    ├── best_isl_model.keras
-    ├── isl_mobilenetv2_model.keras
-    └── class_names.json
+├── models/
+│   ├── best_isl_model.keras
+│   ├── isl_mobilenetv2_model.keras
+│   └── class_names.json
+│
+└── outputs/
+    ├── prediction_result.png
+    └── classification_report.csv
 ```
 
-## Trained Model Files
+## Output Files
 
-The `models/` directory contains the trained model files and class-label mapping.
+The `outputs/` folder contains the prediction visualization and model evaluation results.
 
-| File | Description |
+| File Name | Description |
 |---|---|
-| best_isl_model.keras | Best model checkpoint saved during training |
-| isl_mobilenetv2_model.keras | Saved MobileNetV2 model |
-| class_names.json | Mapping of class indices to alphabet labels |
+| `prediction_result.png` | Displays the input sign image, predicted alphabet, and confidence score. |
+| `classification_report.csv` | Contains precision, recall, F1-score, and support for each alphabet class. |
 
-## Installation and Execution
+### Sample Prediction Output
+
+The prediction image is saved as:
+
+`outputs/prediction_result.png`
+
+It displays the input hand gesture, predicted alphabet, and confidence score.
+
+### Classification Report
+
+The classification report is saved as:
+
+`outputs/classification_report.csv`
+
+It provides class-wise performance metrics to help analyze the model's classification results.
+
+## Installation and Setup
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/Indian-Sign-Language-Recognition.git
+git clone https://github.com/NaveenGnanavel/Indian-Sign-Language-Recognition.git
 ```
 
 ### 2. Navigate to the Project Directory
@@ -123,22 +142,35 @@ Download the dataset using the source link provided above and extract it into th
 jupyter notebook
 ```
 
-Open `ISL_Recognition.ipynb` and execute the notebook cells in sequence.
+Open `ISL_Recognition.ipynb` and execute the notebook cells in the correct order.
 
-## Prediction
+## Model Files
 
-The trained MobileNetV2 model accepts a sign-language image as input and predicts the corresponding alphabet along with its confidence score.
+The trained model files are stored in the `models/` directory.
 
-## Conclusion
+- `best_isl_model.keras` – Best saved model checkpoint.
+- `isl_mobilenetv2_model.keras` – Trained MobileNetV2 model.
+- `class_names.json` – Stores the alphabet class names used for prediction.
 
-This project demonstrates the application of deep learning and transfer learning for Indian Sign Language alphabet recognition. By applying image preprocessing, data augmentation, and MobileNetV2, the system can identify alphabet gestures from input images. The project provides a foundation for developing more advanced sign-language recognition applications.
+## Results
+
+The project demonstrates the application of deep learning and transfer learning for Indian Sign Language alphabet recognition.
+
+The trained model can classify input gesture images and return the predicted alphabet with its corresponding confidence score.
+
+Refer to the generated classification report and prediction image in the `outputs/` directory for the actual evaluation results.
 
 ## Future Enhancements
 
-- Implement real-time sign recognition using a webcam.
-- Extend recognition to words and sentences.
-- Improve model performance using larger and more diverse datasets.
-- Develop a user-friendly web application.
+- Extend recognition to complete sign language words and sentences.
+- Develop real-time sign recognition using a webcam.
+- Integrate speech and text conversion.
+- Improve model performance with larger and more diverse datasets.
+- Develop a user-friendly web application for sign language recognition.
+
+## Conclusion
+
+This project demonstrates how deep learning and MobileNetV2 transfer learning can be applied to Indian Sign Language alphabet recognition. By combining image preprocessing, data augmentation, model training, and performance evaluation, the system provides a foundation for recognizing hand gestures from images. This project also highlights the potential of AI-based applications in improving communication accessibility.
 
 ## Author
 
@@ -149,4 +181,4 @@ This project demonstrates the application of deep learning and transfer learning
 
 ---
 
-**Project Category:** Artificial Intelligence | Deep Learning | Computer Vision | Image Classification
+*Developed as part of the DataMites AI Capstone Project (PRAICP-1000).* 
